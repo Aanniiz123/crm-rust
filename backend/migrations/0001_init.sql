@@ -11,30 +11,30 @@ create table Users (
     email varchar(255) not null unique,
     password_hash varchar(255) not null,
     role varchar(255) not null DEFAULT 'member' CHECK (role in ('admin', 'member')),
-    created_at timestamptz not null default now(),
+    created_at timestamptz not null default now()
 );
 
 
 create table leads (
     id BIGINT primary key,
     name TEXT not null,
-    email varchar(255) unique default "",
-    phone varchar(255) unique default "",
-    company varchar(255) default "",
+    email varchar(255) unique default '',
+    phone varchar(255) unique default '',
+    company varchar(255) default '',
     source varchar(255) not null default 'website' CHECK (source in ('website', 'referral', 'social_media', 'advertisement', 'other')),
     stage varchar(255) not null DEFAULT 'new' CHECK (stage in ('new', 'contacted', 'qualified', 'lost')),
     status varchar(255) not null DEFAULT 'active' CHECK (status in ('active', 'inactive')),
-    created_at timestamptz not null default now(),
+    created_at timestamptz not null default now()
 );
 
 create table customers (
     id BIGINT primary key,
     name TEXT not null,
-    email varchar(255) unique default "",
-    phone varchar(255) unique default "",
-    note TEXT not null default "",
-    company varchar(255) default "",
-    created_at timestamptz not null default now(),
+    email varchar(255) unique default '',
+    phone varchar(255) unique default '',
+    note TEXT not null default '',
+    company varchar(255) default '',
+    created_at timestamptz not null default now()
 );
 
 create table deals (
@@ -44,7 +44,7 @@ create table deals (
     amount double precision not null default 0.00 check (amount >= 0),
     stage varchar(255) not null DEFAULT 'new' CHECK (stage in ('new', 'proposal', 'negotiation', 'won', 'qualified', 'lost')),
     expected_close date not null default now(),
-    created_at timestamptz not null default now(),
+    created_at timestamptz not null default now()
 );
 
 create table activities (
@@ -54,10 +54,10 @@ create table activities (
     activity_type varchar(255) not null default 'call' CHECK (activity_type in ('call', 'meeting', 'email', 'task')),
     due_at date not null default now(),
     status varchar(255) not null default 'pending' CHECK (status in ('pending', 'completed', 'canceled')),
-    notes TEXT not null default "",
+    notes TEXT not null default '',
     created_by BIGINT references Users(id) on delete set null,
-    created_at timestamptz not null default now(),
-)
+    created_at timestamptz not null default now()
+);
 
 
 create table report(
@@ -69,7 +69,7 @@ create table report(
     created_by BIGINT references Users(id) on delete set null,
     created_at timestamptz not null default now(),
     check (date_from <= date_to)
-)
+);
 
 
 create index idx_leads_created_at on leads(created_at);

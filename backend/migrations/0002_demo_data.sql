@@ -27,9 +27,9 @@ insert into deals (id, name, customer_id, amount, stage, expected_close) values
 
 --five activaies: two calls, two meetings, one email
 insert into activities (id, title, related_to, activity_type, due_at, status, notes, created_by) values
-(1, 'Call with John Doe', 'lead', 'call', now() + interval '1 day', 'pending', 'Discuss project requirements', 1),
-(2, 'Meeting with Jane Smith', 'lead', 'meeting', now() + interval '2 days', 'pending', 'Present proposal', 2),
-(3, 'Email to Bob Johnson', 'customer', 'email', now() + interval '3 days', 'pending', 'Follow up on contract', 3),
-(4, 'Call with Alice Williams', 'deal', 'call', now() + interval '4 days', 'pending', 'Negotiate terms', 4),
-(5, 'Meeting with Charlie Brown', 'deal', 'meeting', now() + interval '5 days', 'pending', 'Finalize agreement', 5);
+(1, 'Call with John Doe', 'lead', 'call', now() + interval '1 day', 'pending', 'Discuss project requirements', NULL),
+(2, 'Meeting with Jane Smith', 'lead', 'meeting', now() + interval '2 days', 'pending', 'Present proposal', NULL),
+(3, 'Email to Bob Johnson', 'customer', 'email', now() + interval '3 days', 'pending', 'Follow up on contract', NULL),
+(4, 'Call with Alice Williams', 'deal', 'call', now() + interval '4 days', 'pending', 'Negotiate terms', NULL),
+(5, 'Meeting with Charlie Brown', 'deal', 'meeting', now() + interval '5 days', 'pending', 'Finalize agreement', NULL);
 

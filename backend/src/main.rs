@@ -4,6 +4,7 @@
 // created the admin -> serve http server
 
 mod config;
+mod error;
 
 
 // a pool is the something that manage the connection to the database and reuse it
